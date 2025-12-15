@@ -1,0 +1,219 @@
+.container {
+    display: grid;
+    grid-template-columns: 10% 90%;
+    margin: 10px; /* outer margin from page edges */
+    height: calc(100vh - 20px);
+    border: 2px solid red; /* outer container border */
+    box-sizing: border-box;
+}
+
+.main-content {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    padding: 10px;
+}
+
+.row1 {
+    display: grid;
+    /* use equal fractional columns; widths reduced per-box to account for margins */
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-bottom: 10px;
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 50% 50%; /* split row-2 equally */
+    align-items: stretch;
+    min-height: 310px; /* 150px + 150px + 10px gap */
+    margin-bottom: 10px;
+}
+
+.left-section {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    margin-right: 10px;
+    height: 100%;
+}
+.left-section .box {
+    margin-bottom: 0; /* we'll use margin on first child */
+    min-height: 150px; /* increase box height */
+    box-sizing: border-box;
+}
+.left-section .box:first-child {
+    margin-bottom: 10px; /* vertical spacing between stacked boxes */
+}
+
+.right-section .tall-box {
+    min-height: 200px;
+}
+
+.row-3 {
+    display: grid;
+    /* account for 10px spacing between two columns */
+    grid-template-columns: calc(70% - 5px) calc(30% - 5px);
+    margin-bottom: 0;
+}
+
+/* Ensure boxes expand to fill their grid column */
+.row-2 .box,
+.row-3 .box,
+.row1 .box {
+    /* default fill for most boxes; overridden for row1 to account for right margin */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Row1: reduce per-box width to accommodate 10px right margin so spacing is visible */
+.row1 .box {
+    margin-right: 10px;
+    margin-bottom: 10px;
+    width: calc(100% - 10px);
+    box-sizing: border-box;
+}
+
+.row1 .box:last-child {
+    margin-right: 0;
+    width: 100%;
+}
+
+/* Make sure the right tall box respects column width */
+.right-section .box.tall-box {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    border: 2px solid red;
+    height: 100%;
+}
+
+.box {
+    border: 2px solid red;
+    background-color: white;
+    min-height: 90px; /* reduced to accommodate margins */
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+/* Right tall box should span the combined height of the two left boxes */
+.row-2 .right-section .box {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Remove right margin on the last item in rows so layout snaps to the container edge */
+.row1 .box:last-child,
+.row-1 .box:last-child,
+.row-2 .right-section,
+.row-2 .right-section .box,
+.row-3 .box:last-child {
+    margin-right: 10px;
+}
+
+/* Row 1 - Add margin between boxes (support both .row1 and .row-1 naming)
+   and remove margin from the last box */
+.row-1 .box,
+.row1 .box {
+    margin-right: 10px; /* use margins for spacing between boxes */
+    margin-bottom: 10px;
+}
+
+.row-1 .box:last-child,
+.row1 .box:last-child {
+    margin-right: 0;
+}
+
+/* Row 3 - Add margin between boxes and remove margin from the last box */
+.row-3 .box {
+    margin-right: 10px; /* use per-box margin instead of gap */
+    margin-bottom: 10px;
+}
+
+.row-3 .box:last-child {
+    margin-right: 0; /* keep rightmost box aligned to main-content padding */
+}
+
+/* Ensure the rightmost boxes of each row align with each other and the main-content padding */
+.row-1 .box:last-child,
+.row-2 .right-section .box,
+.row-3 .box:last-child {
+    margin-right: 0; /* align to main-content padding */
+}
+
+/* Ensure boxes fill the grid cell */
+.row-2 .box,
+.row-3 .box,
+.row1 .box {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 750px) {
+    .container {
+        display: block;
+        height: auto;
+        margin: 10px;
+        box-sizing: border-box;
+    }
+
+    .sidebar {
+        width: calc(100% - 20px);  /* account for outer container margins */
+        height: 50px;
+        margin: 10px;
+        box-sizing: border-box;
+    }
+
+    .main-content {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .row1,
+    .row-2,
+    .row-3,
+    .left-section,
+    .right-section {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .box {
+        width: calc(100% - 20px); /* account for 2px borders + 10px padding each side */
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    .row1 .box:last-child,
+    .row-3 .box:last-child {
+        margin-right: 0;
+        width: calc(100% - 20px);
+    }
+
+    .row-3 .left-box,
+    .row-3 .right-box {
+        width: calc(100% - 20px);
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+    
+    /* Ensure row-3 boxes are visible and stacked on mobile */
+    .row-3 {
+        display: block;
+        width: 100%;
+    }
+
+    .row-3 .left-box,
+    .row-3 .right-box {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
